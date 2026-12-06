@@ -1,7 +1,7 @@
 {
   "name": "dsh-screen-control",
-  "version": "1.0.0",
-  "description": "任务运行期间控制 Mac 屏幕状态：常亮模式保持屏幕不熄；黑屏保活模式允许屏幕熄灭，但系统与所有进程继续运行，绝不挂起进程、不让系统睡眠或关机。任务结束后按可配置宽限期释放唤醒锁，系统按自身设置自然睡眠。仅 macOS 可用，通过 /screen 指令或 screen_control 工具操作。",
+  "version": "1.0.1",
+  "description": "任务运行期间控制 Mac 屏幕状态：常亮模式保持屏幕不熄；黑屏保活模式允许屏幕熄灭，但系统与所有进程继续运行。任务结束后按可配置宽限期释放唤醒锁。仅 macOS 可用。",
   "type": "module",
   "main": "./index.js",
   "repository": {
@@ -41,7 +41,8 @@
     "README.md",
     "locale/*.json",
     "icon.svg",
-    "docs"
+    "docs",
+    "CHANGELOG.md"
   ],
   "dsh": {
     "bundle": {
@@ -50,10 +51,17 @@
     "client": {
       "platform": "web",
       "immediately": true,
-      "inject": ["@deepseek-ai/dsh-client-ui-settings", "@deepseek-ai/dsh-client-connection"]
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-connection"
+      ]
     },
     "compatibility": {
       "dsh": ">=0.2.0-rc.1 <0.3.0-0"
     }
+  },
+  "author": "口口口口亦大",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
   }
 }
