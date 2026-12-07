@@ -1,6 +1,6 @@
 {
   "name": "dsh-screen-control",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "任务运行期间控制 Mac 屏幕状态：常亮模式保持屏幕不熄；黑屏保活模式允许屏幕熄灭，但系统与所有进程继续运行。任务结束后按可配置宽限期释放唤醒锁。仅 macOS 可用。",
   "type": "module",
   "main": "./index.js",
