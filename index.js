@@ -39,7 +39,7 @@ import { appendFileSync } from 'node:fs'
 // TEMPORARY diagnostic trace for RPC debugging. Writes to the workspace so the
 // agent can read it. Disabled by setting to false after verification.
 const DEBUG = false
-const DEBUG_FILE = '/Users/beast/DeepSeek Harness/dsh-screen-control/rpc-debug.log'
+const DEBUG_FILE = '/Users/beast/DeepSeek Harness/插件源码/dsh-screen-control/rpc-debug.log'
 function dbg(tag, msg) {
   if (!DEBUG) return
   try { appendFileSync(DEBUG_FILE, `${new Date().toISOString()} [${tag}] ${msg}\n`) } catch { /* noop */ }
