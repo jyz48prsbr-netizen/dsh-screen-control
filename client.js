@@ -99,7 +99,7 @@ window.__ModuleLoader__.load({
     function cardStyle(extra) {
       return Object.assign({
         border: '1px solid ' + BORDER, borderRadius: 12,
-        background: 'rgba(128,128,128,.05)', padding: '14px 16px',
+        background: 'var(--dsw-alias-bg-layer-1, transparent)', padding: '14px 16px',
       }, extra || {})
     }
     function pillBtn(active) {
@@ -107,7 +107,7 @@ window.__ModuleLoader__.load({
         display: 'inline-flex', alignItems: 'center', gap: 6,
         padding: '7px 14px', borderRadius: 999, fontSize: 13,
         border: '1px solid ' + (active ? BRAND : BORDER),
-        background: active ? 'rgba(51,112,255,.12)' : 'transparent',
+        background: active ? 'var(--dsw-alias-bg-layer-2, rgba(128,128,128,.12))' : 'transparent',
         color: active ? BRAND : LABEL, cursor: 'pointer',
       }
     }
@@ -175,7 +175,7 @@ window.__ModuleLoader__.load({
       return h('div', { style: { padding: '4px 2px', color: LABEL, display: 'flex', flexDirection: 'column', gap: 12 } },
         // Header
         h('div', { style: cardStyle({ display: 'flex', alignItems: 'flex-start', gap: 12 }) },
-          h('div', { style: { width: 38, height: 38, borderRadius: 10, background: 'rgba(51,112,255,.14)', color: BRAND, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 } },
+          h('div', { style: { width: 38, height: 38, borderRadius: 10, background: 'var(--dsw-alias-bg-layer-2, rgba(128,128,128,.08))', border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,.18))', color: BRAND, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 } },
             h(Icon, { name: status?.lockHeld ? 'lock' : 'shield', size: 20 })),
           h('div', { style: { flex: 1 } },
             h('h3', { style: { margin: 0, fontSize: 16, fontWeight: 600 } }, t('title')),
@@ -190,7 +190,7 @@ window.__ModuleLoader__.load({
             [['keep-awake', 'modeAwake', 'sun'], ['display-off', 'modeDark', 'moon']].map(function (trio) {
               const key = trio[0], labelKey = trio[1], iconName = trio[2]
               const active = mode === key
-              return h('label', { key: key, style: Object.assign(cardStyle({ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', padding: '10px 12px' }), active ? { border: '1px solid ' + BRAND, background: 'rgba(51,112,255,.10)' } : {}) },
+              return h('label', { key: key, style: Object.assign(cardStyle({ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', padding: '10px 12px' }), active ? { border: '1px solid ' + BRAND, background: 'var(--dsw-alias-bg-layer-2, rgba(128,128,128,.10))' } : {}) },
                 h('input', { type: 'radio', name: 'dsh-sc-mode', value: key, checked: active, onChange: function () { call('mode', { mode: key }) }, style: { accentColor: BRAND } }),
                 h(Icon, { name: iconName, size: 17, color: active ? BRAND : LABEL }),
                 h('span', { style: { fontSize: 13.5, fontWeight: active ? 600 : 400 } }, t(labelKey))
@@ -251,7 +251,7 @@ window.__ModuleLoader__.load({
           busy ? h('span', { style: { opacity: 0.6, fontSize: 12 } }, t('saving')) : null
         ),
 
-        error ? h('div', { style: { color: '#f53f3f', fontSize: 12, padding: '8px 12px', border: '1px solid #f53f3f', borderRadius: 8 } }, error) : null,
+        error ? h('div', { style: { color: 'var(--dsw-alias-state-error-primary, #f53f3f)', fontSize: 12, padding: '8px 12px', border: '1px solid var(--dsw-alias-state-error-primary, #f53f3f)', background: 'var(--dsw-alias-bg-layer-2, rgba(245,63,63,.08))', borderRadius: 8 } }, error) : null,
         h('div', { style: { display: 'flex', alignItems: 'flex-start', gap: 6, opacity: 0.55, fontSize: 12, lineHeight: 1.5 } },
           h(Icon, { name: 'info', size: 14 }),
           h('span', {}, t('note'))
